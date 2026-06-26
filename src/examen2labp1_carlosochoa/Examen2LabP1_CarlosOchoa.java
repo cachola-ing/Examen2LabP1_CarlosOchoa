@@ -4,6 +4,9 @@
  */
 package examen2labp1_carlosochoa;
 
+import java.util.Random;
+import java.util.Scanner;
+
 /**
  *
  * @author Carlos Antonio
@@ -14,7 +17,63 @@ public class Examen2LabP1_CarlosOchoa {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+        
+        int opcion;
+        
+        do{
+            System.out.println("====MENU====");
+            System.out.println("1.Ahorcado con arreglos");
+            System.out.println("2.Suma de ZN: version malvada");
+            System.out.println("4.Salir");
+            System.out.println("Ingrese una opcion: ");
+            
+            opcion = scanner.nextInt();
+            scanner.nextLine();
+            
+            switch(opcion){
+                
+            }
+        }while(opcion != 4);
+    }//fin del main
+    //metodos
+    public static void ahorcadoArreglos(Scanner scanner, Random random){
+        String [] palabraFacil = {"hangman","scanner","validar","ceviche","strings","3arrays","algebra","program","calculo","chatgpt","pokemon","strokes","11yonce","adriana","bonjovi","gongoli"};
+        String [] palabraDificil = {"abc123bac321","crabominable","siguatepeque","cadenascon12","hollowknight","thebattlecat","ventiladores","programacion","eloteconatol","alvaritodiaz","reinapepiada"};
+        
+        int dificultad;
+        
+        do{
+            System.out.println("Ingrese la dificultad (1.facil/2.dificl): ");
+            dificultad = scanner.nextInt();
+            scanner.nextLine();
+            
+            if(dificultad <1 || dificultad >2){
+                System.out.println("Dificultad no valida >:( ");
+                
+            }
+        }while(dificultad < 1 || dificultad > 2);
+        
+        String palabra;
+        
+        if(dificultad == 1){
+            palabra = palabraFacil[random.nextInt(palabraFacil.length)];
+        }else{
+            palabra = palabraDificil[random.nextInt(palabraDificil.length)];
+        }
+        int vidas;
+        
+        if(dificultad == 1){
+            vidas = 8;
+        }else{
+            vidas = 10;
+        }
+        char [] progreso = new char[palabra.length()];
+        for (int i = 0; i < progreso.length; i++) {
+            progreso[i] = '_';
+            
+        }
     }
     
-}
+}//fin de la clase
