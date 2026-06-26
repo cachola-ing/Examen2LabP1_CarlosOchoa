@@ -33,6 +33,14 @@ public class Examen2LabP1_CarlosOchoa {
             scanner.nextLine();
             
             switch(opcion){
+                case 1:
+                    ahorcadoArreglos(scanner,random);
+                    break;
+                case 2:
+                    break;
+                case 4:
+                    System.out.println("Arrivederci!!!");
+                    break;
                 
             }
         }while(opcion != 4);
@@ -49,7 +57,7 @@ public class Examen2LabP1_CarlosOchoa {
             dificultad = scanner.nextInt();
             scanner.nextLine();
             
-            if(dificultad <1 || dificultad >2){
+            if(dificultad < 1 || dificultad > 2){
                 System.out.println("Dificultad no valida >:( ");
                 
             }
@@ -65,15 +73,43 @@ public class Examen2LabP1_CarlosOchoa {
         int vidas;
         
         if(dificultad == 1){
-            vidas = 8;
-        }else{
             vidas = 10;
+        }else{
+            vidas = 8;
         }
         char [] progreso = new char[palabra.length()];
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
             
         }
-    }
+        while(vidas > 0 && !new String(progreso).equals(palabra)){
+            
+            System.out.println("Vidas: " + vidas);
+            System.out.println("Progreso: " + new String(progreso));
+            System.out.println("Ingrese un caracter: ");
+            char letra = scanner.nextLine().charAt(0);
+            
+            boolean encontrado = false;
+            
+            for (int i = 0; i < palabra.length(); i++) {
+                if(palabra.charAt(i) == letra){
+                    progreso[i] = letra;
+                    encontrado = true;
+                }  
+        }
+         if(encontrado){
+             System.out.println(letra + " es parte de la cadena");
+         }else{
+             vidas--;
+             System.out.println(letra + " no es parte de la cadena");
+         }
+         System.out.println();
+        }
+        if(new String(progreso).equals(palabra)){
+            System.out.println("Felicidades, ganaste esta ronda en modo " + ""+ dificultad+ "" + " La palabra era: " + palabra );
+        }else{
+            System.out.println("perdiste, la palabra era: " + palabra);
+        }
+    }//fin del metodo
     
 }//fin de la clase
